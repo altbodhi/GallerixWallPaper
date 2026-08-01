@@ -6,7 +6,8 @@ let days = Gallerix.getDays () |> Async.RunSynchronously |> List.sortByDescendin
 
 let apply (last: Gallerix.PicOfDay,out) =
     Logger.log (Utils.toJson last)
-    match Utils.loadImage (last.src, out) with
+    let url = Gallerix.getUrl last
+    match Utils.loadImage (url, out) with
     | Ok f ->  
         Utils.setWallpaper f |> fun c -> Logger.log( sprintf "%s set with code %d" f c)
     | Error e ->

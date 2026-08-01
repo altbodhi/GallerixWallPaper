@@ -8,6 +8,8 @@ type PicOfDay =
       src: string
       title: string }
 
+let getUrl pod =
+    pod.src.Replace("//rs.gallerix.ru/","//user.gallerix.ru/").Replace("/tpic/", "/pic/")
 let fmtDay (s: string) =
     s.Trim().Split('.')
     |> Array.rev
