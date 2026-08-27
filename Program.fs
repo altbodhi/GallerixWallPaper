@@ -8,4 +8,5 @@ Logger.log (
     + "]"
 )
 
+Utils.minimizeAllWindows ()
 MainCore.execute ()

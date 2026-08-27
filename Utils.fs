@@ -4,7 +4,16 @@ open FSharp.Data
 open System
 open System.IO
 open System.Runtime.InteropServices
+open System.Reflection
 
+let minimizeAllWindows () =
+    let shellType =
+        Type.GetTypeFromProgID "Shell.Application"
+
+    let shell = Activator.CreateInstance shellType
+    shellType.InvokeMember("MinimizeAll", BindingFlags.InvokeMethod, null, shell, [||])
+    |> ignore
+    
 [<DllImport("user32.dll", CharSet = CharSet.Auto)>]
 extern int SystemParametersInfo(int uAction, int uParam, string lpvParam, int fuWinIni)
 
