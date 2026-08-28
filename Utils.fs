@@ -6,6 +6,29 @@ open System.IO
 open System.Runtime.InteropServices
 open System.Reflection
 
+[<Literal>]
+let private ES_CONTINUOUS = 0x80000000u
+
+[<Literal>]
+let private ES_SYSTEM_REQUIRED = 0x00000001u
+
+[<Literal>]
+let private ES_DISPLAY_REQUIRED = 0x00000002u
+
+[<DllImport("kernel32.dll")>]
+extern uint32 SetThreadExecutionState(uint32 esFlags)
+
+[<Sealed>]
+type DisplayRequest(callback: string -> unit) =
+    do
+        SetThreadExecutionState(ES_CONTINUOUS ||| ES_SYSTEM_REQUIRED ||| ES_DISPLAY_REQUIRED)
+        |> fun x -> callback $"DisplayRequest:SetThreadExecutionState {x}"
+
+    interface IDisposable with
+        member _.Dispose() =
+            SetThreadExecutionState(ES_CONTINUOUS)
+            |> fun x -> callback $"DisplayRequest:Dispose {x}"
+
 let minimizeAllWindows () =
     let shellType = Type.GetTypeFromProgID "Shell.Application"
 
@@ -42,6 +65,9 @@ let isNew (src: string, dir) =
 
 let isRollback () =
     Environment.GetCommandLineArgs() |> Array.contains "rollback"
+
+let isReqdisplay () =
+    Environment.GetCommandLineArgs() |> Array.contains "display"
 
 let args () =
     Environment.GetCommandLineArgs() |> Array.tail
