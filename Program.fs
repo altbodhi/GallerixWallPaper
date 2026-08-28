@@ -1,4 +1,5 @@
 open GallerixWallPaper
+open System
 
 Logger.init "gallerix.log"
 
@@ -7,19 +8,21 @@ Logger.log ("start with [" + System.String.Join(", ", Utils.args ()) + "]")
 let interval = Utils.interval 20
 let repeat = Utils.repeat ()
 
-let displayReq =
+let displayRequest: IDisposable option =
     if Utils.isReqdisplay () then
-        new Utils.DisplayRequest(Logger.log)
+        Some(new Utils.DisplayRequest(Logger.log) :> IDisposable)
     else
-        Unchecked.defaultof<Utils.DisplayRequest>
+        None
 
-for i = 1 to repeat do
-    Logger.log $"run {i} from {repeat} (sleep {interval} min.)..."
-    MainCore.execute ()
+try
+    for i = 1 to repeat do
+        Logger.log $"run {i} from {repeat} (sleep {interval} min.)..."
+        MainCore.execute ()
 
-    if i < repeat then
-        Utils.sleep interval
+        if i < repeat then
+            Utils.sleep interval
 
-for i = 1 to 3 do
-    Utils.beep ()
-
+    for i = 1 to 3 do
+        Utils.beep ()
+finally
+    displayRequest |> Option.iter (fun request -> request.Dispose())
