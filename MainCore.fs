@@ -10,7 +10,9 @@ let apply (last: Gallerix.PicOfDay, out) =
     let url = Gallerix.getUrl last
 
     match Utils.loadImage (url, out) with
-    | Ok f -> Utils.setWallpaper f |> fun c -> Logger.log (sprintf "%s set with code %d" f c)
+    | Ok f -> 
+        Utils.setWallpaper f |> fun c -> Logger.log (sprintf "%s set with code %d" f c)
+        Utils.show last.AsString
     | Error e -> Logger.log e
 
 let rec rollback (xs: Gallerix.PicOfDay list) =

@@ -8,6 +8,7 @@ type PicOfDay =
       src: string
       title: string }
 
+type PicOfDay with member e.AsString = $"{e.day} {e.author}: {e.title}"
 let getUrl pod =
     pod.src.Replace("//rs.gallerix.ru/","//user.gallerix.ru/").Replace("/tpic/", "/pic/")
 let fmtDay (s: string) =
