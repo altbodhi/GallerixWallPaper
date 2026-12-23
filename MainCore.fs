@@ -7,10 +7,11 @@ let days =
 
 let apply (last: Gallerix.PicOfDay, out) =
     Logger.log (Utils.toJson last)
-    let url = Gallerix.getUrl last
+    let url, filename = Gallerix.getImageUrl last |> Async.RunSynchronously
+    let result = Utils.loadImage (url, System.IO.Path.Combine(out, filename))
 
-    match Utils.loadImage (url, out) with
-    | Ok f -> 
+    match result with
+    | Ok f ->
         Utils.setWallpaper f |> fun c -> Logger.log (sprintf "%s set with code %d" f c)
         Utils.show last.AsString
     | Error e -> Logger.log e
