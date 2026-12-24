@@ -8,6 +8,7 @@ let days =
 let apply (last: Gallerix.PicOfDay, out) =
     Logger.log (Utils.toJson last)
     let url, filename = Gallerix.getImageUrl last |> Async.RunSynchronously
+    Logger.log $"download image {{ \"from\" : \"{url}\" }}"
     let result = Utils.loadImage (url, System.IO.Path.Combine(out, filename))
 
     match result with

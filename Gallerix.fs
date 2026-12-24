@@ -12,9 +12,6 @@ type PicOfDay =
 type PicOfDay with
     member e.AsString = $"{e.day} {e.author}: {e.title}"
 
-let getUrl pod =
-    pod.src.Replace("//rs.gallerix.ru/", "//user.gallerix.ru/").Replace("/tpic/", "/pic/")
-
 let fmtDay (s: string) =
     s.Trim().Split('.') |> Array.rev |> String.concat "-"
 
@@ -62,7 +59,6 @@ let getImageUrl (pic: PicOfDay) =
     async {
         let scheme = System.Uri(pic.src).GetLeftPart(System.UriPartial.Scheme)
         let pageUrl = scheme + pic.pageUrl.Substring 2
-        System.Console.WriteLine pageUrl
         let! page = HtmlDocument.AsyncLoad pageUrl
         let axpic = page.CssSelect "#axpic" |> List.head
         let url = axpic.AttributeValue "href"
